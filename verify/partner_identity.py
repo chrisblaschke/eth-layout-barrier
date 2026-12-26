@@ -21,3 +21,4 @@ for _ in range(20):
             cost+=M.extract(R_,C_).rank()
         ok &= cost==(Pp(M,y) if e else Pm(M,y)).rank()
 print("ok" if ok else "FAIL")
+raise SystemExit(0 if ok else 1)

@@ -1,81 +1,79 @@
 # Lower bounds for time-dependent layout measurements
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23845341.svg)](https://doi.org/10.5281/zenodo.23845341)
+Chris Blaschke (Ax0s) · Preprint, not peer reviewed · [Paper (PDF)](paper/layout-barrier.pdf) · [All versions on Zenodo](https://doi.org/10.5281/zenodo.23845341) · [All our research](https://github.com/chrisblaschke/research)
 
-Chris Blaschke (Ax0s), October 31, 2026; revised November 3, 2026. [Read the paper (PDF).](paper/layout-barrier.pdf)
+A counting algorithm can split its variables into groups and pass short summaries between them. If the groups and summaries can change at every step, how much can that reduce the cost?
 
-This paper proves lower bounds for the accounting exponent in the layout interface of OpenAI's *The Exponential Time Hypothesis is False*. The bounds apply to bounded-incidence, balanced-cut expanding scopes and allow the measurement spaces to change at every evaluation point.
+When each variable occurs in a bounded number of constraints and many constraints cross every balanced cut, this paper puts a lower bound on the cost charged by [OpenAI’s layout analysis](https://github.com/openai/math/tree/main/preprints/The-Exponential-Time-Hypothesis-is-False-October-25-2026). One determinant tracks all the steps, even when they use different measurements. The bound limits that way of estimating cost, not the running time of every counting algorithm.
 
-## What is new
+## Results
 
-The earlier bounds of [Tulsyan](https://github.com/xennygrimmato/eth-hamiltonicity/blob/a4f924c1419cbc43564c3792925d8bb182ca932c/research/permanent/parity-barrier.md) and [Olivier](https://gist.github.com/antoine-olivier/d269b3b449d3a2cdb021dc0ee5d0fc82) apply to the fixed-$M_0$ template, not to every layout. Tulsyan distinguishes this template from the general layout interface and leaves a lower bound for general time-dependent measurements open, noting that a proof would have to couple corrections that differ at each evaluation point. We couple them through one determinant: rank drops at different evaluation points become roots of a single polynomial of degree at most $mR$. This gives:
-
-- an inequality $m(L-R)\le\sum_t c_t$ for every layout, with no expansion or integrality assumption (Theorem 1);
-- the bounds below on expanding scopes (Theorem 3);
-- in Tulsyan's auxiliary coordinates, on the full label space and for every time-dependent correction, $R\ge c\min\{Q,\sqrt{Q\ln(1/\varepsilon)}\}$ when $\varepsilon\le K/Q$ (Theorem 4);
-- a second argument through interpolation at "partner" times, which is tight on a family of binary coset instances whose full-set row and column group counts have zero imbalance (Proposition 5, Corollary 6).
-- a proof that partner times can't be dropped when the degree $R$ is close to the separation $\Delta$. The far-pair matrix bound conjectured in version 1.0 is false. Clifford-algebra polynomial matrices on the "paired cube" make the measured rank $(q+1)4^{-q}\,m(\Delta-R)$ for every $q\ge3$, even over $\mathbb Q$ (Theorem 7). This refutes the abstract matrix statement only, not a layout bound, and it needs $\Delta/R\to1$.
-
-The slack case stays open: if all pairs are at distance $\Delta\ge CR$ for a fixed $C>1$, is the measured rank at least a constant times $m\Delta$? Theorem 7's construction class saves only a constant factor there. A yes answer would give the capacity-free bound $F=\Omega(1/\sqrt{\log n})$ on linked scopes (Section 8). On the paired cube, version 1.3 proves the bound when the off-diagonal entries have bounded degree $d$: the measured rank is at least $m(\Delta-R)/(d\,2^{d-1})$, so at least $m\Delta/8$ for quadratic and $m\Delta/24$ for cubic off-diagonal parts at $\Delta\ge2R$ (Proposition 10). The loss is exponential in $d$, and Theorem 7's matrices have off-diagonal degree close to $R$, so the general slack case is still open.
-
-## Main bound
-
-Suppose each variable occurs in at most a fixed number $b$ of scopes, and every set $W$ with $n/4\le |W|\le n/2$ is crossed by at least $h|W|$ factors, for fixed $h>0$. For any layout, with its parameters as defined in the paper, let
+In a layout (§2), $n$ variables are partitioned into $r$ groups at each of $Q$ evaluation points. Each factor has a scope (the variables it uses) and an assigned group at each point. Replacement polynomials have degree at most $R$, where $1\le R<Q$. At each point the groups use at most $2\tau n$ integer measurement rows in total, each of $\ell_1$ norm at most $D$. For total product degree $O(n)$, the normalized exponent in the upper-bound analysis is
 
 $$
 F=\frac{R}{Q}\log_2\frac{2Q}{R}+\tau\log_2(2D+1)+\frac1r.
 $$
 
-There is a constant $c>0$ depending only on $b,h$ such that
+**Expanding scopes (Theorem 3).** Suppose each variable occurs in at most $b$ scopes and every set $W$ of $n/4$ to $n/2$ variables has at least $h\lvert W\rvert$ factors meeting both sides of the cut. For fixed $b,h>0$, every such layout satisfies
 
 $$
-F\ge c\frac{\log_2(2Q)}{\sqrt Q}.
+F\ge c_{b,h}\frac{\log_2(2Q)}{\sqrt Q}.
 $$
 
-If $Q\log_2 r\le K\log_2 n$ also holds for fixed $K$, then for sufficiently large $n$,
+With the additional capacity condition $Q\log_2 r\le K\log_2 n$ for fixed $K$, for sufficiently large $n$,
 
 $$
 F\ge c_{b,h,K}\frac{(\log_2\log_2 n)^{3/2}}{\sqrt{\log_2 n}}.
 $$
 
-The expansion, bounded-incidence and capacity assumptions are not part of the layout definition. The result bounds the upper-bound accounting expression $F$ used in OpenAI's analysis for total product degree $O(n)$, not the actual running time of every algorithm. It does not prove the capacity-free bound or match the paper's full logarithmic order. Section 8 states a matrix bound, the slack far-pair bound, that would give the capacity-free bound.
+The constants are positive. Bounded incidence, expansion and capacity are not part of the layout definition.
+
+- **Determinant (Theorem 1).** Give each group at each point a sign. Score a schedule by summing its group's signs over time. If $m$ distinct variables score at most $-L$ and each has an incident factor scoring at least $L$, then $m(L-R)\le\sum_t c_t$, where $c_t$ counts measurement rows at point $t$. No expansion or integrality is needed.
+- **Auxiliary coordinates (Theorem 4).** On the full label space $B=([r]\times[r])^Q$, allow a different correction space of dimension at most $\varepsilon\lvert B\rvert$ at each point. For $r\ge2$, fixed $K>0$, $0<\varepsilon\le K/Q$ and sufficiently large $Q$, the degree satisfies $R\ge c_K\min\{Q,\sqrt{Q\ln(1/\varepsilon)}\}$.
+- **Partner times (Proposition 5, Corollary 6).** Take an $m\times m$ polynomial matrix $A$ of degree at most $R$ with $A(0)=I$. At each point, sum the ranks of the blocks in each column group whose rows are assigned to other groups. Interpolation uses other evaluation points that measure entries missed at a given point. For the binary coset family with $m$ rows, $\Delta$ directions and $R$ symmetric partners per direction, the minimum total measured-block rank is exactly $m(\Delta-R)$ when $R\le\Delta$.
+- **One partner per direction (Theorem 7, Proposition 10).** On a paired $j$-cube, every row schedule differs from every column schedule in $\Delta=j$ positions. For integers $q\ge3$, $s\ge1$, $j=s(2q^2+2q+2)$ and $R=2sq(q+1)$, the construction achieves total measured-block rank $(q+1)4^{-q}m(\Delta-R)$, even over the rationals after repeating schedules. In contrast, if off-diagonal entries have degree at most $d\ge1$, the rank sum is at least $m(j-R)/(d\,2^{d-1})$. For $\Delta\ge2R$, this gives $m\Delta/8$ for quadratic and $m\Delta/24$ for cubic off-diagonal entries.
+
+## What this paper does not claim
+
+- [Tulsyan (§§2–3, 7)](https://github.com/xennygrimmato/math/blob/a4f924c1419cbc43564c3792925d8bb182ca932c/research/permanent/parity-barrier.md) and [Olivier](https://gist.github.com/antoine-olivier/d269b3b449d3a2cdb021dc0ee5d0fc82) studied a fixed matrix. Theorem 4 allows time-dependent corrections but requires small measurement spaces. Balanced schedules alone need not force large degree (§5).
+- Theorem 7 refutes a matrix conjecture, not a layout lower bound. Its saving requires $\Delta/R\to1$. Section 8 explains how a rank bound of order $m\Delta$ for all cross-pairs at distance at least $\Delta\ge CR$, for some fixed $C>1$, would imply $F=\Omega(1/\sqrt{\log n})$ on linked bounded-incidence scopes without the capacity assumption. Proposition 10 does not supply this general bound.
 
 ## Verify
 
-From the repository root, with `uv` installed:
+From the repository root with Bash and [uv](https://docs.astral.sh/uv/) installed:
 
 ```sh
-uv run --with sympy python verify/check_timedep.py
-uv run --with sympy python verify/partner_identity.py
-uv run --with sympy python verify/far_pair.py
-uv run --with sympy python verify/slack_cube.py
+bash verify/run_all.sh
 ```
 
-The first command checks finite layout, determinant and probability certificates and writes `verify/certificates.json`. The second checks a projection identity and block-rank identity. The third checks the far-pair counterexample's families and Clifford matrices in exact arithmetic. The fourth checks the interpolation identity behind Proposition 10 exactly. These checks do not prove the general theorems.
+Allow a few seconds to a minute. The runner uses uv to supply SymPy and stops on the first failure. It regenerates [certificates.json](verify/certificates.json) for small layouts, determinants and sign probabilities, then checks projection and rank identities, the counterexample’s Clifford matrices and the interpolation in Proposition 10. These exact finite checks do not prove the general theorems.
 
-To compile the paper with Tectonic:
+## Build the paper
+
+With [Tectonic](https://tectonic-typesetting.github.io/) installed, from the repository root:
 
 ```sh
 cd paper
-tectonic -X compile layout-barrier.tex
+tectonic layout-barrier.tex
 ```
 
-## Citation
+## Known corrections
 
-```bibtex
-@misc{blaschke2026layout,
-  author = {Chris Blaschke},
-  title = {Lower bounds for time-dependent layout measurements},
-  year = {2026},
-  month = {October},
-  note = {Ax0s. First posted October 31, 2026},
-  doi = {10.5281/zenodo.23845341},
-  url = {https://doi.org/10.5281/zenodo.23845341}
-}
-```
+**Version 1.3, Theorem 1 (credit).** We missed an independent observation by [Dias and Lima, §9](https://arxiv.org/abs/2611.00517v1), submitted to arXiv earlier on the day we released version 1.0. For two occurrences and one measurement row, their $2\times2$ minor equals 1 at $T=0$, so it has at most $2R$ roots. They left the case of several rows open. Theorem 1 uses a determinant of arbitrary size and counts rank loss with multiplicity for any number of rows. Its bound is unchanged and uses the cost model of §2, not theirs. It does not settle their question.
 
-## License
+## Versions
 
-Paper text: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Verification code: [MIT](https://opensource.org/license/mit).
+- v1.3 · 2026-11-03 · [10.5281/zenodo.23923523](https://doi.org/10.5281/zenodo.23923523) · Added Proposition 10 for bounded off-diagonal degree and its interpolation check.
+- v1.2 · 2026-11-02 · [10.5281/zenodo.23900309](https://doi.org/10.5281/zenodo.23900309) · Explained why the counterexample needs degree close to separation and stated the slack question.
+- v1.1 · 2026-11-02 · [10.5281/zenodo.23899567](https://doi.org/10.5281/zenodo.23899567) · Refuted the far-pair conjecture from v1.0 (Theorem 7).
+- v1.0 · 2026-10-31 · [10.5281/zenodo.23845342](https://doi.org/10.5281/zenodo.23845342) · Determinant, expansion, auxiliary-coordinate and partner-time bounds.
 
-First posted October 31, 2026.
+## Cite
+
+Use [CITATION.cff](CITATION.cff) for the latest release or the DOI above for the version you used.
+
+## License and AI disclosure
+
+Paper: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Code: [MIT](LICENSE).
+
+AI systems contributed to the research, developed proofs, wrote code and drafted the manuscript. No human expert has reviewed the paper. Chris Blaschke takes full responsibility.
